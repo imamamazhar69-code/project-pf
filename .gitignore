@@ -1,0 +1,18 @@
+# Binaries and build artifacts (Submission zip must contain .cpp files only!)
+*.exe
+*.o
+*.obj
+*.out
+rush_hour
+
+# Runtime leaderboard file (auto-created when players finish games)
+highscores.txt
+
+# Local DLL copies (Windows runtime helper)
+*.dll
+
+# OS / Editor temp files
+.DS_Store
+Thumbs.db
+*~
+*.swp

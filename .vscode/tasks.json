@@ -1,0 +1,36 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build Rush Hour",
+            "type": "shell",
+            "command": "g++",
+            "args": [
+                "-Wall",
+                "-Wextra",
+                "-std=c++11",
+                "-O2",
+                "260201047_project.cpp",
+                "-o",
+                "rush_hour.exe",
+                "-lfreeglut",
+                "-lopengl32",
+                "-lglu32"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": ["$gcc"],
+            "detail": "Compile 260201047_project.cpp with FreeGLUT/OpenGL"
+        },
+        {
+            "label": "Build & Run Rush Hour",
+            "type": "shell",
+            "command": ".\\rush_hour.exe",
+            "dependsOn": "Build Rush Hour",
+            "group": "test",
+            "detail": "Compile and launch Rush Hour"
+        }
+    ]
+}

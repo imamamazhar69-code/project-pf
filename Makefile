@@ -1,7 +1,7 @@
 # Cross-platform Makefile for Rush Hour PF Project
 CXX      = g++
 CXXFLAGS = -Wall -Wextra -std=c++11 -O2
-SRC      = 260201047_project.cpp
+SRC      = game.cpp
 
 ifeq ($(OS),Windows_NT)
     TARGET = rush_hour.exe

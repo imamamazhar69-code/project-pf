@@ -10,7 +10,7 @@
                 "-Wextra",
                 "-std=c++11",
                 "-O2",
-                "260201047_project.cpp",
+                "game.cpp",
                 "-o",
                 "rush_hour.exe",
                 "-lfreeglut",
@@ -22,7 +22,7 @@
                 "isDefault": true
             },
             "problemMatcher": ["$gcc"],
-            "detail": "Compile 260201047_project.cpp with FreeGLUT/OpenGL"
+            "detail": "Compile game.cpp with FreeGLUT/OpenGL"
         },
         {
             "label": "Build & Run Rush Hour",

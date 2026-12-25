@@ -21,13 +21,15 @@ Rush Hour is a single-player 2D taxi game built in C++ using OpenGL/GLUT on top 
 - 3-minute countdown timer and win/lose result screen
 
 ## Controls
-| Key | Action |
-|-----|--------|
+| Key / Input | Action |
+|-------------|--------|
 | Arrow Keys | Move taxi |
 | Spacebar | Pick up adjacent passenger / Drop off at green destination |
+| `A` | Toggle AUTO mode (BFS shortest path) |
 | `P` | Pause / Resume |
 | `M` | Return to menu |
-| `ESC` | Exit |
+| Mouse Click | Click menu & screen buttons |
+| `ESC` | Exit / Back |
 
 ## How to Run (with Starter Files on Linux)
 ```bash

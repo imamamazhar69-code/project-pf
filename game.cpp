@@ -1267,6 +1267,7 @@ void drawGameOverScreen() {
 
     drawMenuButton(310, 285, 400, 65, "1. View Leaderboard", colors[ROYAL_BLUE], colors[WHITE]);
     drawMenuButton(310, 195, 400, 65, "2. Back to Main Menu", colors[FOREST_GREEN], colors[WHITE]);
+    drawText(365, 160, "Press R - Play Again", colors[WHEAT]);
 }
 
 void GameDisplay() {
@@ -1387,6 +1388,9 @@ void PrintableKeys(unsigned char key, int x, int y) {
                 lastCarMoveMs += pausedDuration;
                 isPaused = false;
             }
+        } else if (key == 'r' || key == 'R') {
+            initNewGame();
+            setStatusMessage("New board generated!", 1500);
         } else if (key == 'm' || key == 'M') {
             isPaused = false;
             for (int i = 0; i < 4; i++) keyHeld[i] = false;
@@ -1399,6 +1403,9 @@ void PrintableKeys(unsigned char key, int x, int y) {
         if (key == '1') {
             loadLeaderboard(topScores, topNames, &leaderboardCount);
             currentState = STATE_LEADERBOARD;
+        } else if (key == 'r' || key == 'R') {
+            initNewGame();
+            currentState = STATE_PLAYING;
         } else if (key == '2' || key == 13 || key == KEY_ESC) {
             currentState = STATE_MENU;
         }

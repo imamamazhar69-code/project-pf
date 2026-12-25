@@ -5,8 +5,8 @@
 **Instructor:** Muhammad Usman Khan
 
 ## Team Members
-- **Imama Mazhar** — `260201047` (Section B)
-- **Hania Khalid** — `260201077` (Section B)
+- **Imama Mazhar** — `260201047` (Section B): Core game logic, 20×20 board generation, dynamic memory, scoring & penalties
+- **Hania Khalid** — `260201077` (Section B): Graphics & UI setup, build/VS Code configuration, starter library integration & testing
 
 ## About the Project
 Rush Hour is a single-player 2D taxi game built in C++ using OpenGL/GLUT on top of the provided starter code (`util.h` and `game.cpp`). The player drives a yellow or red taxi on a 20×20 city grid, picks up waiting passengers, avoids obstacles and moving traffic, and drops passengers off at highlighted green destinations within 3 minutes to score 100 or more points.

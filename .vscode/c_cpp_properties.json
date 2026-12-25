@@ -6,10 +6,15 @@
                 "${workspaceFolder}/**",
                 "C:/MinGW/include"
             ],
-            "defines": ["_WIN32"],
+            "defines": [
+                "_DEBUG",
+                "WIN32",
+                "_fseeki64=fseeko64",
+                "_ftelli64=ftello64"
+            ],
             "compilerPath": "C:/MinGW/bin/g++.exe",
             "cStandard": "c11",
-            "cppStandard": "c++11",
+            "cppStandard": "c++14",
             "intelliSenseMode": "windows-gcc-x86"
         }
     ],

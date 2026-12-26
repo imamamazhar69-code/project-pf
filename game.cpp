@@ -132,6 +132,8 @@ int  destCol           = -1;
 
 // Movement and timing
 bool autoMode           = false;
+bool isPaused           = false;
+int  pauseStartMs       = 0;
 bool keyHeld[4]         = { false, false, false, false }; // left, right, up, down
 int  gameStartMs        = 0;
 int  remainingMs        = GAME_DURATION_MS;
@@ -684,6 +686,8 @@ void initNewGame() {
     destRow           = -1;
     destCol           = -1;
     autoMode          = false;
+    isPaused          = false;
+    pauseStartMs      = 0;
     prevAutoRow       = -1;
     prevAutoCol       = -1;
 
@@ -1307,11 +1311,12 @@ void drawHUD() {
 
     DrawLine(HUD_X, 385, HUD_X + 195, 385, 1, colors[GRAY]);
     drawText(HUD_X + 4, 355, "CONTROLS:", colors[GOLD], 18);
-    drawText(HUD_X + 4, 325, "Arrows : Drive", colors[WHITE], 12);
-    drawText(HUD_X + 4, 302, "SPACE  : Pickup/Drop", colors[WHITE], 12);
-    drawText(HUD_X + 4, 279, "A      : Toggle AUTO", colors[WHITE], 12);
-    drawText(HUD_X + 4, 256, "M      : Main Menu", colors[WHITE], 12);
-    drawText(HUD_X + 4, 233, "ESC    : Exit", colors[WHITE], 12);
+    drawText(HUD_X + 4, 332, "Arrows : Drive", colors[WHITE], 12);
+    drawText(HUD_X + 4, 312, "SPACE  : Pickup/Drop", colors[WHITE], 12);
+    drawText(HUD_X + 4, 292, "A      : Toggle AUTO", colors[WHITE], 12);
+    drawText(HUD_X + 4, 272, "P      : Pause/Resume", colors[WHITE], 12);
+    drawText(HUD_X + 4, 252, "M      : Main Menu", colors[WHITE], 12);
+    drawText(HUD_X + 4, 232, "ESC    : Exit", colors[WHITE], 12);
 
     DrawLine(HUD_X, 210, HUD_X + 195, 210, 1, colors[GRAY]);
     drawText(HUD_X + 4, 185, "RULES:", colors[TOMATO], 12);
@@ -1446,6 +1451,11 @@ void GameDisplay() {
     } else if (currentState == STATE_PLAYING) {
         drawBoard();
         drawHUD();
+        if (isPaused) {
+            DrawRoundRect(215, 365, 390, 95, colors[MIDNIGHT_BLUE], 12.0f);
+            drawText(345, 418, "PAUSED", colors[GOLD], 24);
+            drawText(278, 385, "Press P to resume playing", colors[WHITE], 18);
+        }
     } else if (currentState == STATE_GAME_OVER) {
         drawGameOverScreen();
     }
@@ -1457,7 +1467,7 @@ void GameDisplay() {
 //  INPUT & TIMER CALLBACKS
 // ============================================================
 void NonPrintableKeys(int key, int x, int y) {
-    if (currentState == STATE_PLAYING && !autoMode) {
+    if (currentState == STATE_PLAYING && !autoMode && !isPaused) {
         if (key == GLUT_KEY_LEFT) {
             keyHeld[0] = true;
             attemptPlayerMove(0, -1, DIR_LEFT);
@@ -1532,21 +1542,39 @@ void PrintableKeys(unsigned char key, int x, int y) {
             playerName = playerName + (char)key;
         }
     } else if (currentState == STATE_PLAYING) {
-        if (key == ' ') {
+        if (key == ' ' && !isPaused) {
             handlePickupOrDropoff();
         } else if (key == 'a' || key == 'A') {
-            autoMode = !autoMode;
-            prevAutoRow = -1;
-            prevAutoCol = -1;
-            if (autoMode) {
-                setStatusMessage("AUTO mode ON!", 1800);
+            if (!isPaused) {
+                autoMode = !autoMode;
+                prevAutoRow = -1;
+                prevAutoCol = -1;
+                if (autoMode) {
+                    setStatusMessage("AUTO mode ON!", 1800);
+                } else {
+                    setStatusMessage("AUTO mode OFF!", 1800);
+                }
+            }
+        } else if (key == 'p' || key == 'P') {
+            int now = glutGet(GLUT_ELAPSED_TIME);
+            if (!isPaused) {
+                isPaused = true;
+                pauseStartMs = now;
+                for (int i = 0; i < 4; i++) keyHeld[i] = false;
             } else {
-                setStatusMessage("AUTO mode OFF!", 1800);
+                int pausedDuration = now - pauseStartMs;
+                gameStartMs += pausedDuration;
+                lastTaxiMoveMs += pausedDuration;
+                lastCarMoveMs += pausedDuration;
+                statusMsgEndMs += pausedDuration;
+                isPaused = false;
             }
         } else if (key == 'r' || key == 'R') {
             initNewGame();
             setStatusMessage("New board generated!", 1500);
         } else if (key == 'm' || key == 'M') {
+            isPaused = false;
+            for (int i = 0; i < 4; i++) keyHeld[i] = false;
             currentState = STATE_MENU;
         } else if (key == KEY_ESC) {
             FreeMemory();
@@ -1632,7 +1660,7 @@ void MouseClicked(int button, int state, int x, int y) {
 }
 
 void Timer(int unused) {
-    if (currentState == STATE_PLAYING) {
+    if (currentState == STATE_PLAYING && !isPaused) {
         int now = glutGet(GLUT_ELAPSED_TIME);
         remainingMs = GAME_DURATION_MS - (now - gameStartMs);
 
